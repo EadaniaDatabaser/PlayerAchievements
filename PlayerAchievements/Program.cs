@@ -5,6 +5,10 @@ using PlayerAchievements.Models;
 using var context = new AchievementContext();
 context.Database.Migrate();
 AddExampleData(context);
+UpdatePoints(context);
+ShowScores(context);
+
+// Kør de tre opslag igen efter migrationen.
 ShowAchievements(context);
 
 static void AddExampleData(AchievementContext context)
@@ -64,4 +68,42 @@ static void ShowAchievements(AchievementContext context)
     {
         Console.WriteLine($"{player.Username}: {player.Count}");
     }
+}
+
+static void UpdatePoints(AchievementContext context)
+{
+    foreach (Achievement achievement in context.Achievement)
+    {
+        achievement.Points = achievement.Name switch
+        {
+            "First Steps" => 10,
+            "Treasure Hunter" => 25,
+            "Dragon Slayer" => 100,
+            "Explorer" => 50,
+            _ => achievement.Points
+        };
+    }
+
+    context.SaveChanges();
+}
+
+static void ShowScores(AchievementContext context)
+{
+    var scores = context.Player
+        .Select(player => new
+        {
+            player.Username,
+            Score = player.PlayerAchievements.Sum(entry => entry.Achievement.Points)
+        })
+        .OrderByDescending(player => player.Score)
+        .ThenBy(player => player.Username)
+        .ToList();
+
+    Console.WriteLine("Score:");
+    foreach (var player in scores)
+    {
+        Console.WriteLine($"{player.Username}: {player.Score}");
+    }
+
+    Console.WriteLine();
 }

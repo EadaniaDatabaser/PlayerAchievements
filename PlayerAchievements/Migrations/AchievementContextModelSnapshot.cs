@@ -31,6 +31,9 @@ namespace PlayerAchievements.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("Points")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("AchievementID");
 
                     b.ToTable("Achievement");
