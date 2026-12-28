@@ -74,14 +74,22 @@ static void UpdatePoints(AchievementContext context)
 {
     foreach (Achievement achievement in context.Achievement)
     {
-        achievement.Points = achievement.Name switch
+        if (achievement.Name == "First Steps")
         {
-            "First Steps" => 10,
-            "Treasure Hunter" => 25,
-            "Dragon Slayer" => 100,
-            "Explorer" => 50,
-            _ => achievement.Points
-        };
+            achievement.Points = 10;
+        }
+        else if (achievement.Name == "Treasure Hunter")
+        {
+            achievement.Points = 25;
+        }
+        else if (achievement.Name == "Dragon Slayer")
+        {
+            achievement.Points = 100;
+        }
+        else if (achievement.Name == "Explorer")
+        {
+            achievement.Points = 50;
+        }
     }
 
     context.SaveChanges();
